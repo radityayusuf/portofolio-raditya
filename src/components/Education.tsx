@@ -1,59 +1,61 @@
-"use client";
-import { motion } from "framer-motion";
 import { education } from "@/data/experience";
-import { GraduationCap } from "lucide-react";
+import Flower from "./Flower";
+import Reveal from "./Reveal";
+import SectionTitle from "./SectionTitle";
+import TiltCard from "./TiltCard";
+
+const FLOWERS = ["text-apricot", "text-rose", "text-lilac"];
 
 export default function Education() {
   return (
-    <section id="education" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-teal-500 font-bold tracking-widest uppercase mb-2">Akademik</h2>
-          <h3 className="font-serif text-4xl md:text-5xl font-black text-white">Pendidikan</h3>
-        </div>
+    <section id="education" className="section !pt-0">
+      {education.map((edu) => (
+        <div key={edu.id} className="shell grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionTitle className="lg:!text-[clamp(4rem,6.2vw,6.5rem)]">Pendidikan</SectionTitle>
+            {edu.achievements.length > 0 && (
+              <Reveal>
+                <h3 className="mt-10 text-lg font-semibold">Pencapaian</h3>
+                <ul className="mt-4 space-y-4">
+                  {edu.achievements.map((achievement, i) => (
+                    <li key={achievement.text} className="flex gap-4 leading-relaxed md:text-lg md:leading-relaxed">
+                      <span className={FLOWERS[i % FLOWERS.length]}>
+                        <Flower className="mt-0.5 h-7 w-7" />
+                      </span>
+                      <div>
+                        {achievement.text}
+                        {achievement.detail && (
+                          <cite className="mt-1.5 block text-base leading-relaxed text-muted">“{achievement.detail}”</cite>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            )}
+          </div>
 
-        <div className="space-y-8">
-          {education.map((edu, idx) => (
-            <motion.div 
-              key={edu.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="bg-white/5 border border-white/10 p-8 rounded-3xl flex flex-col md:flex-row gap-6 hover:border-teal-500/30 hover:bg-white/10 transition-all shadow-lg"
-            >
-              <div className="flex-shrink-0 mt-1">
-                <div className="w-14 h-14 bg-black/50 rounded-full flex items-center justify-center text-teal-500 border border-white/10 shadow-inner">
-                  <GraduationCap size={28} />
+          {/* A holographic student pass */}
+          <Reveal className="lg:col-span-7">
+            <TiltCard className="aura-bloom grain rounded-card border border-white/80 shadow-[0_50px_90px_-40px_rgba(195,120,150,0.65)] sm:aspect-[1.6]">
+              <Flower className="absolute -bottom-[30%] -right-[14%] w-[72%] text-white/40" />
+              <div className="relative flex h-full flex-col justify-between gap-20 p-7 sm:p-10 lg:p-12">
+                <div className="flex items-start justify-between gap-6">
+                  <p className="glass rounded-full px-5 py-2.5 font-medium">{edu.degree}</p>
+                  <Flower className="h-12 w-12 shrink-0 md:h-14 md:w-14" />
+                </div>
+                <div>
+                  <p className="font-display text-4xl font-semibold leading-[0.98] tracking-[-0.035em] md:text-6xl">{edu.institution}</p>
+                  <p className="mt-6 flex flex-wrap gap-x-8 gap-y-1 font-medium">
+                    <span>{edu.period}</span>
+                    <span>{edu.location}</span>
+                  </p>
                 </div>
               </div>
-              <div className="flex-grow">
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
-                  <div>
-                    <h4 className="text-2xl font-extrabold text-white tracking-tight">{edu.institution}</h4>
-                    <span className="text-teal-500 font-bold block">{edu.degree}</span>
-                  </div>
-                  <div className="text-left md:text-right">
-                    <span className="text-gray-400 text-sm block font-medium">{edu.period}</span>
-                    <span className="text-gray-500 text-sm block">{edu.location}</span>
-                  </div>
-                </div>
-                
-                {edu.achievements && edu.achievements.length > 0 && (
-                  <div className="mt-4">
-                    <span className="text-sm font-bold text-gray-300 mb-2 block uppercase tracking-wider">Pencapaian:</span>
-                    <ul className="list-disc list-outside ml-5 text-gray-400 text-sm space-y-1">
-                      {edu.achievements.map((ach, aIdx) => (
-                        <li key={aIdx} className="pl-1 leading-relaxed">{ach}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
+            </TiltCard>
+          </Reveal>
         </div>
-      </div>
+      ))}
     </section>
   );
 }

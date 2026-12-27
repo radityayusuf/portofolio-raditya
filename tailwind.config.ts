@@ -5,51 +5,42 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/data/**/*.ts",
   ],
   theme: {
     extend: {
-      fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
-        serif: ["var(--font-playfair)", "serif"],
+      colors: {
+        paper: "#FBFBF9",
+        line: "#E1E5E0",
+        ink: "#0F1F19",
+        muted: "#4E5C55",
+        pine: "#0B5A43",
+        // The pearl aura. Mirrored in AuraCanvas.tsx and globals.css.
+        mint: "#A6E9CC",
+        butter: "#FFE58F",
+        apricot: "#FFB27D",
+        rose: "#FF92A8",
+        lilac: "#C3B2FF",
       },
-      animation: {
-        blob: "blob 10s infinite",
-        twinkle: "twinkle var(--tw-animate-duration, 3s) ease-in-out infinite alternate",
+      fontFamily: {
+        sans: ["var(--font-sans)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
+      },
+      borderRadius: {
+        card: "clamp(1.75rem, 3vw, 2.75rem)",
+      },
+      transitionTimingFunction: {
+        soft: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       keyframes: {
-        blob: {
-          "0%": {
-            transform: "translate(0px, 0px) scale(1)",
-          },
-          "33%": {
-            transform: "translate(30px, -50px) scale(1.1)",
-          },
-          "66%": {
-            transform: "translate(-20px, 20px) scale(0.9)",
-          },
-          "100%": {
-            transform: "translate(0px, 0px) scale(1)",
-          },
-        },
-        twinkle: {
-          "0%, 100%": { opacity: "0.2", transform: "scale(0.8)" },
-          "50%": { opacity: "1", transform: "scale(1.2)" },
-        }
+        marquee: { to: { transform: "translateX(-50%)" } },
+      },
+      animation: {
+        marquee: "marquee 40s linear infinite",
+        "spin-slow": "spin 60s linear infinite",
       },
     },
   },
-  plugins: [
-    function({ addUtilities }: { addUtilities: any }) {
-      const newUtilities = {
-        ".animation-delay-2000": {
-          "animation-delay": "2s",
-        },
-        ".animation-delay-4000": {
-          "animation-delay": "4s",
-        },
-      };
-      addUtilities(newUtilities);
-    }
-  ],
+  plugins: [],
 };
 export default config;

@@ -1,48 +1,44 @@
-"use client";
-import { motion } from "framer-motion";
 import { experiences } from "@/data/experience";
-import ExperienceCard from "./ExperienceCard";
+import PhotoCollage from "./PhotoCollage";
+import SectionTitle from "./SectionTitle";
+
+const looks = ["aura-dawn", "aura-mist", "aura-bloom"];
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-teal-500 font-bold tracking-widest uppercase mb-2">Karir</h2>
-          <h3 className="font-serif text-4xl md:text-5xl font-black text-white">Pengalaman Kerja</h3>
-        </div>
+    <section id="experience" className="section !pt-0">
+      <div className="shell">
+        <SectionTitle>Pengalaman</SectionTitle>
 
-        <div className="space-y-12">
-          {experiences.map((exp, idx) => (
-            <motion.div 
+        {/* On tall desktop screens the cards pin and stack over each other */}
+        <div className="mt-12 space-y-5 md:mt-16 lg:space-y-10">
+          {experiences.map((exp, i) => (
+            <article
               key={exp.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              className="relative pl-8 md:pl-0"
+              style={{ "--pin": `${6.5 + i * 1.25}rem` } as React.CSSProperties}
+              className={`${looks[i % looks.length]} grain relative overflow-hidden rounded-card shadow-[0_-20px_50px_-30px_rgba(15,31,25,0.35)] lg:[@media(min-height:780px)]:sticky lg:[@media(min-height:780px)]:top-[var(--pin)]`}
             >
-              {/* Timeline line */}
-              <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2" />
-              
-              <div className={`md:flex items-stretch justify-between w-full ${idx % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                <div className="hidden md:block w-5/12" />
-                
-                {/* Timeline dot */}
-                <div className="absolute left-0 md:left-1/2 top-8 w-4 h-4 rounded-full bg-[#0a0a0f] border-2 border-teal-500 md:-translate-x-1/2 z-10 shadow-[0_0_10px_rgba(16,185,129,0.5)]" />
-                
-                <div className="md:w-5/12 pb-8 md:pb-0">
-                  <ExperienceCard 
-                    title={exp.title}
-                    role={exp.role}
-                    period={exp.period}
-                    location={exp.location}
-                    description={exp.description}
-                    images={exp.images}
-                  />
+              <div className="relative z-10 grid gap-12 p-6 pb-10 sm:p-10 lg:min-h-[38rem] lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-14">
+                <div className="lg:col-span-7">
+                  {(exp.period || exp.location) && (
+                    <p className="mb-7 flex flex-wrap gap-2 text-[15px] font-medium">
+                      {exp.period && <span className="glass rounded-full px-4 py-2">{exp.period}</span>}
+                      {exp.location && <span className="glass rounded-full px-4 py-2">{exp.location}</span>}
+                    </p>
+                  )}
+                  <h3 className="card-title lg:!text-6xl">{exp.title}</h3>
+                  <p className="mt-4 text-lg font-semibold md:text-xl">{exp.role}</p>
+                  <ul className="mt-6 max-w-[62ch] space-y-3 leading-relaxed text-ink/85">
+                    {exp.description.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="px-3 lg:col-span-5 lg:px-0">
+                  <PhotoCollage images={exp.images} title={exp.title} />
                 </div>
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>

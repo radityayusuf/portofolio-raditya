@@ -1,33 +1,47 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Hanken_Grotesk } from "next/font/google";
+import LoadingScreen from "@/components/LoadingScreen";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
-const inter = Inter({
+const sans = Hanken_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: 'swap',
+  variable: "--font-sans",
+  display: "swap",
 });
 
-const playfair = Playfair_Display({
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-playfair",
-  display: 'swap',
+  axes: ["opsz"],
+  variable: "--font-display",
+  display: "swap",
+  adjustFontFallback: false,
 });
+
+const title = "Raditya Yusuf Ramadhan | Pengembang Perangkat Lunak";
+const description =
+  "Portofolio Raditya Yusuf Ramadhan, mahasiswa S1 Informatika Universitas Jenderal Soedirman: proyek web, pengalaman kerja, dan organisasi.";
+
+// Vercel sets this at build time, so a custom domain is picked up on its own.
+const siteUrl = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "portofolio-raditya-five.vercel.app"}`;
 
 export const metadata: Metadata = {
-  title: "Portfolio | Professional Creative",
-  description: "Personal portfolio showcasing my work, skills, and experience.",
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
   openGraph: {
-    title: "Portfolio | Professional Creative",
-    description: "Personal portfolio showcasing my work, skills, and experience.",
-    url: "https://myportfolio.com",
-    siteName: "Portfolio",
+    title,
+    description,
+    url: siteUrl,
+    siteName: "Raditya Yusuf Ramadhan",
     locale: "id_ID",
     type: "website",
   },
 };
 
-import LoadingScreen from "@/components/LoadingScreen";
+export const viewport: Viewport = {
+  themeColor: "#FBFBF9",
+};
 
 export default function RootLayout({
   children,
@@ -37,10 +51,12 @@ export default function RootLayout({
   return (
     <html lang="id" className="scroll-smooth">
       <body
-        className={`${inter.variable} ${playfair.variable} font-sans bg-[#0a0a0f] text-neutral-50 antialiased selection:bg-teal-500/30 overflow-x-hidden`}
+        className={`${sans.variable} ${display.variable} overflow-x-clip bg-paper font-sans text-ink antialiased selection:bg-ink selection:text-butter`}
       >
-        <LoadingScreen />
-        {children}
+        <MotionProvider>
+          <LoadingScreen />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

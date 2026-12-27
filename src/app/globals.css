@@ -2,8 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .text-balance {
+@layer base {
+  :focus-visible {
+    outline: 2px solid theme("colors.ink");
+    outline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
     text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .section {
+    @apply scroll-mt-20 py-20 md:py-32;
+  }
+
+  .section-title {
+    @apply font-display text-[clamp(2.75rem,7.6vw,7.5rem)] font-semibold leading-[0.97] tracking-[-0.035em];
+  }
+
+  .card-title {
+    @apply font-display text-3xl font-semibold leading-[1.04] tracking-[-0.028em] md:text-4xl lg:text-5xl;
+  }
+
+  /* Still versions of the aura, one mood each. */
+  .aura-dawn {
+    background:
+      radial-gradient(70% 90% at 6% 6%, #fff8ee, transparent 72%),
+      radial-gradient(65% 85% at 94% 8%, theme("colors.butter"), transparent 72%),
+      radial-gradient(75% 85% at 82% 96%, theme("colors.apricot"), transparent 72%),
+      radial-gradient(65% 75% at 12% 100%, #ffc4bd, transparent 72%),
+      #ffecc9;
+  }
+
+  .aura-bloom {
+    background:
+      radial-gradient(75% 90% at 6% 4%, theme("colors.lilac"), transparent 72%),
+      radial-gradient(65% 85% at 96% 10%, theme("colors.rose"), transparent 72%),
+      radial-gradient(75% 85% at 70% 100%, theme("colors.apricot"), transparent 72%),
+      radial-gradient(60% 70% at 10% 100%, #ffe0ea, transparent 72%),
+      #ffe3d6;
+  }
+
+  .aura-grove {
+    background:
+      radial-gradient(70% 95% at 4% 6%, #fff6d6, transparent 72%),
+      radial-gradient(70% 90% at 96% 4%, theme("colors.mint"), transparent 74%),
+      radial-gradient(60% 85% at 60% 104%, #8fdcc0, transparent 74%),
+      radial-gradient(60% 80% at 4% 100%, theme("colors.butter"), transparent 72%),
+      #e6f6e4;
+  }
+
+  .aura-mist {
+    background:
+      radial-gradient(75% 90% at 94% 6%, theme("colors.mint"), transparent 72%),
+      radial-gradient(70% 85% at 4% 12%, #d9ceff, transparent 72%),
+      radial-gradient(70% 80% at 20% 100%, #bfeede, transparent 72%),
+      radial-gradient(70% 80% at 88% 100%, #fff3cc, transparent 72%),
+      #eef4ee;
+  }
+
+  /* Film grain keeps large gradients from banding and looking plastic. */
+  .grain::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-[inherit] opacity-[0.09];
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .glass {
+    @apply border border-white/80 bg-white/55 backdrop-blur-xl;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      0 18px 40px -20px rgb(15 31 25 / 0.35);
+  }
+
+  .btn {
+    @apply relative isolate inline-flex h-16 items-center justify-center gap-4 overflow-hidden rounded-full bg-ink pl-8 pr-3 text-[17px] font-medium text-white transition-colors duration-500 disabled:opacity-70;
+  }
+
+  /* The aura floods the button on hover. */
+  .btn::before {
+    content: "";
+    @apply aura-bloom absolute inset-0 -z-10 translate-y-full rounded-[inherit] transition-transform duration-700 ease-soft;
+  }
+
+  .btn:hover:not(:disabled) {
+    @apply text-ink;
+  }
+
+  .btn:hover:not(:disabled)::before {
+    @apply translate-y-0;
+  }
+
+  .btn-icon {
+    @apply flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink transition-colors duration-500;
+  }
+
+  .btn:hover:not(:disabled) .btn-icon {
+    @apply bg-ink text-white;
+  }
+
+  .field {
+    @apply mt-2 w-full rounded-2xl border border-ink/45 bg-white/75 px-5 py-4 text-base text-ink transition-colors placeholder:text-muted hover:border-ink focus:border-ink focus:bg-white focus:outline-none focus:ring-2 focus:ring-ink;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

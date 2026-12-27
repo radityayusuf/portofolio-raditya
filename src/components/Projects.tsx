@@ -1,9 +1,21 @@
-"use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { ExternalLink, Globe } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Reveal from "./Reveal";
+import SectionTitle from "./SectionTitle";
 
-const projects = [
+type Project = {
+  id: number;
+  title: string;
+  url: string;
+  image: string;
+  description: string;
+  tags: string[];
+  look: string;
+  /** lead: full-width opener. half: one of a pair. wide: full width, text beside the window. */
+  layout: "lead" | "half" | "wide";
+};
+
+const projects: Project[] = [
   {
     id: 1,
     title: "Unsoed Press",
@@ -11,6 +23,8 @@ const projects = [
     image: "/images/unsoedpress.png",
     description: "Website resmi untuk layanan usaha percetakan dan penerbitan Universitas Jenderal Soedirman.",
     tags: ["Company Profile", "Printing & Publishing"],
+    look: "aura-bloom",
+    layout: "lead",
   },
   {
     id: 2,
@@ -19,94 +33,82 @@ const projects = [
     image: "/images/pkkm.png",
     description: "Platform Program Pengembangan Karakter dan Kepribadian Mahasiswa Universitas Jenderal Soedirman.",
     tags: ["Character Building", "University Program"],
+    look: "aura-dawn",
+    layout: "half",
   },
   {
     id: 3,
-    title: "Bimbingan AI",
-    url: "https://bimbingan.amania.id/",
-    image: "/images/bimbingan-ai.png",
-    description: "Platform web untuk bimbingan akademik online (seperti skripsi) antara mahasiswa dengan dosen pembimbing.",
+    title: "Bimbingan.app",
+    url: "https://bimbingan.app/",
+    image: "/images/bimbingan-app.webp",
+    description: "Platform bimbingan skripsi yang menyatukan dosen dan mahasiswa, dari revisi bab dan jadwal pertemuan hingga berita acara.",
     tags: ["Academic Platform", "Online Mentoring"],
-  }
+    look: "aura-mist",
+    layout: "half",
+  },
+  {
+    id: 4,
+    title: "Rampung",
+    url: "https://rampung.biz/",
+    image: "/images/rampung.webp",
+    description: "Aplikasi manajemen proyek berbahasa Indonesia untuk mengelola tugas, klien, jam kerja, dan invoice tim dalam satu tempat.",
+    tags: ["Project Management", "Team Productivity"],
+    look: "aura-grove",
+    layout: "wide",
+  },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-16">
-          <h2 className="text-teal-500 font-bold tracking-widest uppercase mb-2">Portofolio</h2>
-          <h3 className="font-serif text-4xl md:text-5xl font-black text-white">Jejak Karya Digital</h3>
-        </div>
+    <section id="projects" className="section !pt-0">
+      <div className="shell">
+        <SectionTitle>Jejak Karya Digital</SectionTitle>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, idx) => (
-            <motion.div 
-              key={project.id}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
-            >
-              <a 
-                href={project.url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="group block h-full bg-[#111116]/80 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden hover:border-teal-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.2)] transition-all duration-500 relative"
-              >
-                {/* Glow Effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-teal-500/10 via-purple-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Image Container */}
-                <div className="relative aspect-video w-full overflow-hidden bg-[#0a0a0f] border-b border-white/5">
-                  {/* Fallback pattern / Loading state simulation */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-20">
-                    <Globe size={48} className="text-gray-500" />
+        <div className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
+          {projects.map((project, idx) => {
+            const lead = project.layout === "lead";
+            const wide = project.layout === "wide";
+            const half = project.layout === "half";
+            return (
+              <Reveal key={project.id} delay={half ? (idx - 1) * 0.1 : 0} className={half ? "" : "md:col-span-2"}>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${project.look} grain group relative flex h-full flex-col overflow-hidden rounded-card ${wide ? "lg:flex-row" : ""}`}
+                >
+                  <div className={`relative z-10 flex items-start justify-between gap-4 p-6 sm:gap-6 sm:p-10 ${lead ? "lg:p-14 lg:pb-12" : ""} ${half ? "md:gap-4 md:p-7 lg:gap-6 lg:p-10" : ""} ${wide ? "lg:w-[42%] lg:flex-col xl:p-14" : ""}`}>
+                    <div className="min-w-0">
+                      <h3 className={`card-title ${lead ? "lg:!text-8xl" : ""} ${half ? "!text-[clamp(1.5rem,8vw,1.875rem)] lg:!text-4xl xl:!text-5xl" : ""} ${wide ? "lg:!text-6xl xl:!text-7xl" : ""}`}>{project.title}</h3>
+                      <p className={`mt-4 max-w-[46ch] leading-relaxed text-ink/85 ${lead ? "md:text-xl md:leading-relaxed" : ""}`}>{project.description}</p>
+                      <ul className="mt-5 flex flex-wrap gap-2 text-sm font-medium">
+                        {project.tags.map((tag) => (
+                          <li key={tag} className="glass rounded-full px-4 py-2">{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-transform duration-700 ease-soft group-hover:rotate-45 group-hover:scale-110 sm:h-14 sm:w-14 ${half ? "lg:h-20 lg:w-20" : "md:h-20 md:w-20"}`}>
+                      <ArrowUpRight className="h-6 w-6 md:h-8 md:w-8" strokeWidth={1.75} />
+                    </span>
                   </div>
-                  
-                  <Image 
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-110 z-10"
-                    onError={(e) => {
-                      // Hide image if it fails to load, showing the fallback Globe icon
-                      (e.target as HTMLElement).style.display = 'none';
-                    }}
-                  />
-                  
-                  {/* Image Overlay */}
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10" />
-                  
-                  {/* Floating Link Icon */}
-                  <div className="absolute top-4 right-4 w-10 h-10 bg-black/50 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/10 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-20">
-                    <ExternalLink size={18} />
-                  </div>
-                </div>
 
-                {/* Content */}
-                <div className="p-6 relative z-20">
-                  <h4 className="font-serif text-2xl font-bold text-white mb-2 group-hover:text-teal-400 transition-colors">
-                    {project.title}
-                  </h4>
-                  <p className="text-gray-400 text-sm mb-6 line-clamp-2 leading-relaxed">
-                    {project.description}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {project.tags.map((tag, tagIdx) => (
-                      <span 
-                        key={tagIdx}
-                        className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs font-medium text-gray-300"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                  {/* Browser window rising from the bottom edge */}
+                  <div className={`relative z-10 mt-auto px-6 sm:px-10 ${lead ? "lg:px-14" : ""} ${half ? "md:px-7 lg:px-10" : ""} ${wide ? "lg:flex-1 lg:pl-0 lg:pt-10 xl:pr-14 xl:pt-14" : ""}`}>
+                    <div className="translate-y-6 overflow-hidden rounded-t-2xl border-x border-t border-white bg-white shadow-[0_-10px_60px_-15px_rgba(15,31,25,0.4)] transition-transform duration-1000 ease-soft group-hover:translate-y-0">
+                      <div className="flex h-9 items-center gap-1.5 px-4" aria-hidden>
+                        <span className="h-2.5 w-2.5 rounded-full bg-rose" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-butter" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-mint" />
+                      </div>
+                      <div className={`relative ${lead ? "aspect-[16/9] lg:aspect-[2/1]" : "aspect-[16/9]"}`}>
+                        <Image src={project.image} alt={`Tampilan situs ${project.title}`} fill className="object-cover object-top" />
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </a>
-            </motion.div>
-          ))}
+                </a>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

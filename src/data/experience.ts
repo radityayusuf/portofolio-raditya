@@ -1,18 +1,44 @@
-export const education = [
+type Achievement = { text: string; detail?: string };
+
+type Education = {
+  id: number;
+  institution: string;
+  degree: string;
+  period: string;
+  location: string;
+  achievements: Achievement[];
+};
+
+type Experience = {
+  id: number;
+  title: string;
+  role: string;
+  /** Shown as a pill; leave out when unknown. */
+  period?: string;
+  location?: string;
+  description: string[];
+  images: string[];
+};
+
+export const education: Education[] = [
   {
     id: 1,
     institution: "Universitas Jenderal Soedirman",
     degree: "S1 Informatika (IPK: 3.83/4.00)",
-    period: "Target Lulus: Januari 2027",
+    period: "Target Lulus: Maret 2027",
     location: "Purwokerto, Indonesia",
     achievements: [
-      "Penerima Beasiswa BSI Scholarship Inspirasi Batch 4 (2024)",
-      "Finalis Gelora PKM FT Kategori Entrepreneurship (2024)"
+      { text: "Penerima Beasiswa BSI Scholarship Inspirasi Batch 4 (2024)" },
+      { text: "Finalis Gelora PKM FT Kategori Entrepreneurship (2024)" },
+      {
+        text: "Sebagai author pada The Eleventh International Conference on Informatics and Computing (ICIC), Universitas Atma Jaya Yogyakarta, 8–9 Oktober 2026",
+        detail: "A Dual-Agent LLM Architecture with Multimodal RAG for Adaptive E-Learning and Socratic Mentorship: A Case Study on Amania.id"
+      }
     ]
   }
 ];
 
-export const experiences = [
+export const experiences: Experience[] = [
   {
     id: 1,
     title: "PT Pertamina (Persero) RU IV Cilacap",
@@ -42,6 +68,18 @@ export const experiences = [
     images: [
       "/images/experience/kpu-1.jpeg",
       "/images/experience/kpu-2.jpeg"
+    ]
+  },
+  {
+    id: 3,
+    title: "Seminar Nasional Informatika dan Komputer (SENIKO)",
+    role: "Presenter Paper",
+    description: [
+      "Mempresentasikan paper tentang chatbot berbasis RAG hibrida untuk layanan informasi Amania, platform yang menyatukan webinar, e-product premium, dan kursus daring.",
+      "Memaparkan arsitektur RAG hibrida, kebijakan eskalasi, dan protokol evaluasi agar pertanyaan seputar katalog dan status transaksi dapat dijawab secara faktual."
+    ],
+    images: [
+      "/images/experience/seniko-1.jpeg"
     ]
   }
 ];
